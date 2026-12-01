@@ -14,6 +14,7 @@ Usage: claude-access [command] [options]
   doctor                 Check local installation and configuration presence
   audit                  Inspect CLI environment signals locally
   score                  Score locally observable timezone signals
+  policy [options]       Check official policy changes and service status
   cli [options] [-- ...] Launch Claude Code with scoped locale settings
   app [options]          Launch Claude Desktop with scoped locale settings
   web [options]          Launch Claude in a separate browser profile
@@ -49,6 +50,7 @@ function dispatch(command, args = []) {
     case 'doctor': return run('python3', [join(root, 'tools/access.py'), 'doctor', ...args]);
     case 'audit': return run('python3', [join(root, 'tools/privacy.py'), 'audit', ...args]);
     case 'score': return run('python3', [join(root, 'tools/score.py'), ...args]);
+    case 'policy': return run('python3', [join(root, 'tools/policy.py'), ...args]);
     case 'cli': case 'app': case 'web':
       return run('python3', [join(root, 'tools/privacy.py'), command, ...args]);
     case 'reminder': return run('python3', [join(root, 'tools/access.py'), 'reminder', ...args]);

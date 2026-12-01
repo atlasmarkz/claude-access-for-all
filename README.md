@@ -78,6 +78,7 @@ Run `claude-access` without arguments to open the interactive menu, or use a com
 | `claude-access score` | Score the current terminal's timezone and UTC offset using a partial, offline heuristic. Browser-only signals are not measured. |
 | `claude-access doctor` | Check the system, Claude Code installation, and whether common environment variables are set. |
 | `claude-access audit` | Inspect the current terminal's timezone names and whether locale, proxy, endpoint, and authentication variables are set. |
+| `claude-access policy` | Check Anthropic's public policy pages for text changes and show the official Claude service status. |
 | `claude-access cli` | Launch Claude Code with process-scoped settings, requesting the Los Angeles timezone by default. |
 | `claude-access app` | Request a new Claude Desktop instance with process-scoped settings and the Los Angeles timezone by default. |
 | `claude-access web` | Open Claude in a separate Chrome profile, requesting the Los Angeles timezone by default; use `--browser edge` for Microsoft Edge. |
@@ -96,6 +97,8 @@ The score is not a complete browser score, a ban prediction, or an eligibility c
 claude-access doctor
 claude-access audit
 claude-access score
+claude-access policy
+claude-access policy --issue suspended
 claude-access cli --timezone America/Los_Angeles
 claude-access app --timezone America/Los_Angeles
 claude-access web --browser chrome --timezone America/Los_Angeles
@@ -108,7 +111,9 @@ To install directly from GitHub, use `npm install -g github:AMark-CS/claude-acce
 
 For the calendar reminder, replace the example date with the next billing date shown by your billing provider. The file contains one all-day review event with an alert; import it into Apple Calendar and check your notification settings. It neither cancels nor renews anything, and must be regenerated when the billing date changes.
 
-The diagnostics run offline and do not print environment-variable values. The `score` command uses the third-party reference weights for timezone and UTC offset only, with its partial denominator and unmeasured browser signals clearly labeled; it is not a ban prediction. Scoped launchers default to the Los Angeles timezone. The scoped launchers request process-local timezone and language settings; Desktop and browsers may behave differently. The browser launcher opens Claude in a separate profile and prints its private data directory. Review the [privacy guide](docs/privacy-inspector.md) for limitations before use.
+The `doctor`, `audit`, and `score` diagnostics run offline and do not print environment-variable values. The `score` command uses the third-party reference weights for timezone and UTC offset only, with its partial denominator and unmeasured browser signals clearly labeled; it is not a ban prediction. Scoped launchers default to the Los Angeles timezone. The scoped launchers request process-local timezone and language settings; Desktop and browsers may behave differently. The browser launcher opens Claude in a separate profile and prints its private data directory. Review the [privacy guide](docs/privacy-inspector.md) for limitations before use.
+
+`policy` runs only when requested. It reads the public Usage Policy, Supported Regions Policy, and Claude status feed, and saves policy text hashes in `~/Library/Caches/claude-access/` for comparison on the next run. A page edit can include a wording or navigation change, so review the source when a change is reported. Use `--issue outage`, `login`, `suspended`, or `region` to get guidance for a symptom you observed. The command does not sign in or inspect your account.
 
 To run the source version directly without npm, use `python3 tools/access.py doctor` or `python3 tools/privacy.py audit` from a clone. Review the short [source](tools/access.py) before running it.
 
